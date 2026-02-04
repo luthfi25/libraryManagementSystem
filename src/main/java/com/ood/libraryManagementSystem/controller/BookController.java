@@ -4,7 +4,7 @@ import com.ood.libraryManagementSystem.model.Book;
 import com.ood.libraryManagementSystem.model.User;
 import com.ood.libraryManagementSystem.service.BookService;
 import com.ood.libraryManagementSystem.service.UserService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

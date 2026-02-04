@@ -1,7 +1,5 @@
 package com.ood.libraryManagementSystem.service;
 
-import com.sun.xml.internal.messaging.saaj.packaging.mime.util.BASE64DecoderStream;
-import com.sun.xml.internal.messaging.saaj.packaging.mime.util.BASE64EncoderStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +8,7 @@ import org.springframework.stereotype.Service;
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
 
 import static org.apache.commons.codec.binary.Hex.decodeHex;
 
@@ -41,8 +40,7 @@ public class KeyService {
         try {
             byte[] utf8 = str.getBytes("UTF8");
             byte[] enc = ecipher.doFinal(utf8);
-            enc = BASE64EncoderStream.encode(enc);
-            return new String(enc);
+            return Base64.getEncoder().encodeToString(enc);
         } catch (Exception e) {
             logger.error("Something happened in encryption: " + e.toString());
         }
@@ -52,7 +50,7 @@ public class KeyService {
 
     public String decrypt(String str) {
         try {
-            byte[] dec = BASE64DecoderStream.decode(str.getBytes());
+            byte[] dec = Base64.getDecoder().decode(str);
             byte[] utf8 = dcipher.doFinal(dec);
             return new String(utf8, "UTF8");
         } catch (Exception e) {
